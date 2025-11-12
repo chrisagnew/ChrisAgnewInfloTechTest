@@ -1,36 +1,83 @@
-﻿@model UserManagement.Web.Models.Users.UserListViewModel
+﻿@using UserManagement.Models
+@model UserManagement.Web.Models.Users.UserListViewModel
 
-<h2>Add User</h2>
-<form method="post">
+@{
+    var item = Model.User;
+}
+
+<h2>View User</h2>
+<form>
     <fieldset>
-        <div>
-            <label for="Forename">Forename</label>
-            <input type="text" id="Forename" name="ForeName" value=""/>
-        </div>
-        <div>
-            <label for="Surname">Surname</label>
-            <input type="text" id="Surname" name="Surname" value=""/>
-        </div>
-        <div>
-            <label for="Email">Email</label>
-            <input type="email" id="Email" name="Email" value=""/>
-        </div>
-        <div>
-            <label for="IsActive">Active Status</label>
-            <select id="IsActive" name="IsActive">
-                <option value="true">Active</option>
-                <option value="false">Inactive</option>
-            </select>
-        </div>
-        <div>
-            <label for="DateOfBirth">Date of Birth</label>
-            <input type="date" name="DateofBirth" id="DateOfBirth" value="" min="0001/01/01" max="9999,12,31"/>
-        </div>
+            <div>
+                <label>Id: </label>
+                <label>@item.Id</label>
+            </div>
+            <div>
+                <label>Forename: </label>
+                <label>@item.Forename</label>
+            </div>
+            <div>
+                <label>Surname: </label>
+                <label>@item.Surname</label>
+            </div>
+            <div>
+                <label>Email: </label>
+                <label>@item.Email</label>
+            </div>
+            <div>
+                <label>Active Status: </label>
+                <label>@item.IsActive</label>
+            </div>
+            <div>
+                <label>Date of Birth: </label>
+                <label>@item.DateOfBirth</label>
+            </div>
 
-        <button asp-controller="Users" asp-action="CreateUser" class="btn btn-primary float-end">
-            Add User
+
+            <h2>Log List for @item.Forename @item.Surname</h2>
+
+            <div class="table-responsive">
+                <table class="table table-striped">
+                    <thead>
+                    <tr>
+                        <th>Log id</th>
+                        <th>User id</th>
+                        <th>Log Action</th>
+                        <th>Log Event Information</th>
+                        <th>Log timestamp</th>
+                        <th style="width: 1px;"></th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    @foreach (var logs in Model.Logs)
+                    {
+                        <tr>
+                            <td>
+                                @logs.Id
+                            </td>
+                            <td>
+                                @logs.UserId
+                            </td>
+                            <td>
+                                @logs.Action
+                            </td>
+                            <td>
+                                @logs.EventInformation
+                            </td>
+                            <td>
+                                @logs.TimeStamp
+                            </td>
+                        </tr>
+                    }
+
+                    </tbody>
+                </table>
+            </div>
+
+            <div>
+            </div>
+            <button asp-controller="Users" asp-action="List" class="btn btn-primary">
+            Return to Users
         </button>
     </fieldset>
 </form>
-
-

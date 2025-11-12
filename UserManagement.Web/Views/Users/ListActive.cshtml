@@ -11,6 +11,7 @@
                 <th>Surname</th>
                 <th>Email</th>
                 <th>Account Active</th>
+                <th>Date of Birth</th>
                 <th style="width: 1px;"></th>
             </tr>
         </thead>
@@ -32,6 +33,9 @@
                     </td>
                     <td>
                         @(item.IsActive ? "Yes" : "No")
+                    </td>
+                    <td>
+                        @item.DateOfBirth
                     </td>
                     <td>
                         <div class="dropdown">
@@ -58,7 +62,7 @@
         <a asp-controller="Users" asp-action="ListInactive" class="btn btn-default">Non Active</a>
     </div>
 
-    <a href="#" class="btn btn-primary float-end">
+    <a href=".AddUser" class="btn btn-primary float-end">
         Add User
     </a>
 </div>

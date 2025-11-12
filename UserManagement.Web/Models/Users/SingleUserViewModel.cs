@@ -1,14 +1,17 @@
 ﻿using System;
 using UserManagement.Models;
+using UserManagement.Web.Models.Logs;
 
 namespace UserManagement.Web.Models.Users;
 
-public class ViewUserViewModel
+public class SingleUserViewModel
 {
-    public ViewUserItemViewModel User { get; set; } = new();
+    public SingleUserItemViewModel User { get; set; } = new();
+
+    public List<LogListViewModel> Logs { get; set; } = new();
 }
 
-public class ViewUserItemViewModel : UserListItemViewModel
+public class SingleUserItemViewModel : UserListItemViewModel
 {
 
 }

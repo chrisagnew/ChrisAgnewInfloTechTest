@@ -1,6 +1,64 @@
-namespace UserManagement.Web.Views.Logs;
+@model UserManagement.Web.Models.Logs.LogListViewModel
 
-public class LogList
-{
-    
-}
+<h2>Log List</h2>
+
+<div class="table-responsive">
+    <table class="table table-striped">
+        <thead>
+        <tr>
+            <th>Log id</th>
+            <th>Event type</th>
+            <th>Logged timestamp</th>
+            <th></th>
+        </tr>
+        </thead>
+        <tbody>
+        @foreach (var item in Model.Items)
+        {
+            <tr>
+                <td>
+                    @item.Id
+                </td>
+                <td>
+                    @item.Action
+                </td>
+                <td>
+                    @item.TimeStamp
+                </td>
+                <td>
+                    <a asp-controller="Logs" asp-action="ViewLog" asp-route-logId="@item.Id" class="btn btn-primary btn-sm float-end">
+                        View Log
+                    </a>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+
+    <div>
+        <ul class="pagination">
+            <li class="page-item @(Model.Pagination.CurrentPage == 1 ? "disabled" : "")">
+                <a asp-controller="Logs" asp-action="Logs" asp-route-page="@(Model.Pagination.CurrentPage-1)" class="page-link">
+                    previous
+                </a>
+            </li>
+            @for (var i = 1; i <= Model.Pagination.TotalPages; i++)
+            {
+                <li class="page-item @(i == Model.Pagination.CurrentPage ? "active" : "")">
+                    <a asp-controller="Logs" asp-action="Logs" asp-route-page="@i" class="page-link">
+                        @i
+                    </a>
+                </li>
+            }
+            <li class="page-item @(Model.Pagination.CurrentPage == Model.Pagination.TotalPages ? "disabled" : "")">
+                <a asp-controller="Logs" asp-action="Logs" asp-route-page="@(Model.Pagination.CurrentPage+1)" class="page-link">
+                    next
+                </a>
+            </li>
+        </ul>
+    </div>
+</div>
+
+<div>
+</div>
+

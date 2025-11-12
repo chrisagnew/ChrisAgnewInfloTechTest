@@ -1,36 +1,41 @@
 ﻿@model UserManagement.Web.Models.Users.UserListViewModel
 
+@{
+    var item = Model.User;
+}
 <h2>View User</h2>
-<form>
+<form method="post">
     <fieldset>
-        @foreach (var item in Model.Items)
-        {
             <div>
-                <label>Id: </label>
-                <label>@item.Id</label>
+                <label asp-for="@item.Id" for="Id">Id</label>
+                <input asp-for="@item.Id" type="hidden" id="Id" name="Id"/>
             </div>
             <div>
-                <label>Forename: </label>
-                <label>@item.Forename</label>
+                <label for="Forename">Forename</label>
+                <input asp-for="@item.Forename" type="text" id="Forename" name="ForeName">
             </div>
             <div>
-                <label>Surname: </label>
-                <label>@item.Surname</label>
+                <label for="Surname">Surname</label>
+                <input asp-for="@item.Surname" type="text" id="Surname" name="Surname"/>
             </div>
             <div>
-                <label>Email: </label>
-                <label>@item.Email</label>
+                <label for="Email">Email</label>
+                <input asp-for="@item.Email" type="email" id="Email" name="Email"/>
             </div>
             <div>
-                <label>Active Status: </label>
-                <label>@item.IsActive</label>
+                <label for="IsActive">Active Status</label>
+                <select asp-for="@item.IsActive" id="IsActive" name="IsActive">
+                    <option value="true">Active</option>
+                    <option value="false">Inactive</option>
+                </select>
             </div>
             <div>
-                <label>Date of Birth: </label>
-                <label>@item.DateOfBirth</label>
+                <label for="DateOfBirth">Date of Birth</label>
+                <input asp-for="@item.DateOfBirth" type="date" name="DateofBirth" id="DateOfBirth" value="@item.DateOfBirth" min="0001/01/01" max="9999,12,31"/>
             </div>
-        }
+
+            <button asp-controller="Users" asp-route-id="@item.Id" asp-action="UpdateUser" class="btn btn-primary float-end">
+                Edit User
+            </button>
     </fieldset>
 </form>
-
-

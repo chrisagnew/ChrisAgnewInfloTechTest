@@ -1,69 +1,36 @@
 ﻿@model UserManagement.Web.Models.Users.UserListViewModel
 
-<h2>User List</h2>
+<h2>Add User</h2>
+<form method="post">
+    <fieldset>
+        <div>
+            <label for="Forename">Forename</label>
+            <input type="text" id="Forename" name="ForeName" value=""/>
+        </div>
+        <div>
+            <label for="Surname">Surname</label>
+            <input type="text" id="Surname" name="Surname" value=""/>
+        </div>
+        <div>
+            <label for="Email">Email</label>
+            <input type="email" id="Email" name="Email" value=""/>
+        </div>
+        <div>
+            <label for="IsActive">Active Status</label>
+            <select id="IsActive" name="IsActive">
+                <option value="true">Active</option>
+                <option value="false">Inactive</option>
+            </select>
+        </div>
+        <div>
+            <label for="DateOfBirth">Date of Birth</label>
+            <input type="date" name="DateofBirth" id="DateOfBirth" value="" min="0001/01/01" max="9999,12,31"/>
+        </div>
 
-<div class="table-responsive">
-    <table class="table table-striped">
-        <thead>
-            <tr>
-                <th>Id</th>
-                <th>Forename</th>
-                <th>Surname</th>
-                <th>Email</th>
-                <th>Account Active</th>
-                <th>Date of Birth</th>
-                <th style="width: 1px;"></th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach (var item in Model.Items)
-            {
-                <tr>
-                    <td>
-                        @item.Id
-                    </td>
-                    <td>
-                        @item.Forename
-                    </td>
-                    <td>
-                        @item.Surname
-                    </td>
-                    <td>
-                        @item.Email
-                    </td>
-                    <td>
-                        @(item.IsActive ? "Yes" : "No")
-                    </td>
-                    <td>
-                        @item.DateOfBirth
-                    </td>
-                    <td>
-                        <div class="dropdown">
-                            <button type="button" class="btn btn-default dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false" id="btnToggleActions">
-                                Actions
-                            </button>
-                            <ul class="dropdown-menu" aria-labelledby="btnToggleActions">
-                                <li><a class="dropdown-item" href="#">View</a></li>
-                                <li><a class="dropdown-item" href="#">Edit</a></li>
-                                <li><a class="dropdown-item" href="#">Delete</a></li>
-                            </ul>
-                        </div>
-                    </td>
-                </tr>
-            }
-        </tbody>
-    </table>
-</div>
+        <button asp-controller="Users" asp-action="CreateUser" class="btn btn-primary float-end">
+            Add User
+        </button>
+    </fieldset>
+</form>
 
-<div>
-    <div class="btn-group" role="group">
-        <a asp-controller="Users" asp-action="List" class="btn btn-default">Show All</a>
-        <a asp-controller="Users" asp-action="ListActive" class="btn btn-default">Active Only</a>
-        <a asp-controller="Users" asp-action="ListInactive" class="btn btn-default">Non Active</a>
-    </div>
-
-    <a href="#" class="btn btn-primary float-end">
-        Add User
-    </a>
-</div>
 

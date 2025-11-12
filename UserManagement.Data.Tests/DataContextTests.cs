@@ -44,5 +44,23 @@ public class DataContextTests
         result.Should().NotContain(s => s.Email == entity.Email);
     }
 
+    [Fact]
+    public void GetAll_WhenUpdatedEntityAdded_MustIncludeUpdatedEntity()
+    {
+        // Arrange: Initializes objects and sets the value of the data that is passed to the method under test.
+        var context = CreateContext();
+        var entity = context.GetAll<User>().First();
+
+        entity.Email = "Changed@email.com";
+
+        context.Update(entity);
+
+        // Act: Invokes the method under test with the arranged parameters.
+        var result = context.GetAll<User>();
+
+        // Assert: Verifies that the action of the method under test behaves as expected.
+        result.Should().Contain(s => s.Email == entity.Email);
+    }
+
     private DataContext CreateContext() => new();
 }

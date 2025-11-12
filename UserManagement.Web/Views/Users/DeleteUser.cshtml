@@ -1,34 +1,42 @@
 ﻿@model UserManagement.Web.Models.Users.UserListViewModel
 
-<h2>View User</h2>
-<form>
+@{
+    var item = Model.User;
+}
+<h2>Delete User</h2>
+<form method="post">
     <fieldset>
-        @foreach (var item in Model.Items)
-        {
             <div>
-                <label>Id: </label>
-                <label>@item.Id</label>
+                <label for="Id">Id</label>
+                <input asp-for="@item.Id"/>
             </div>
             <div>
-                <label>Forename: </label>
-                <label>@item.Forename</label>
+                <label for="Forename">Forename</label>
+                <input asp-for="@item.Forename" name="ForeName" readonly="readonly">
             </div>
             <div>
-                <label>Surname: </label>
-                <label>@item.Surname</label>
+                <label for="Surname">Surname</label>
+                <input asp-for="@item.Surname" name="Surname" readonly="readonly"/>
             </div>
             <div>
-                <label>Email: </label>
-                <label>@item.Email</label>
+                <label for="Email">Email</label>
+                <input asp-for="@item.Email" name="Email" readonly="readonly"/>
             </div>
             <div>
-                <label>Active Status: </label>
-                <label>@item.IsActive</label>
+                <label for="IsActive">Active Status</label>
+                <input asp-for="@item.IsActive" name="IsActive" readonly="readonly" />
             </div>
             <div>
-                <label>Date of Birth: </label>
-                <label>@item.DateOfBirth</label>
+                <label for="DateOfBirth">Date of Birth</label>
+                <input asp-for="@item.DateOfBirth" name="DateofBirth" readonly="readonly" />
             </div>
-        }
+
+            <button asp-controller="Users" asp-action="DeleteUser" asp-route-deleteUser="@item" class="btn btn-danger">
+                Delete User
+            </button>
+
+            <button asp-controller="Users" asp-action="List" class="btn btn-primary">
+                Return to Users
+            </button>
     </fieldset>
 </form>

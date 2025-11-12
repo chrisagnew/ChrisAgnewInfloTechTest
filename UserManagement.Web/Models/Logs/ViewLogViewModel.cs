@@ -2,17 +2,19 @@ using System;
 
 namespace UserManagement.Web.Models.Logs;
 
-public class LogListViewModel
+public class ViewLogViewModel
 {
-    public List<LogListItemViewModel> Items { get; set; } = new();
+    public ViewLogItemViewModel Log { get; set; } = new();
+    public List<ViewLogItemViewModel> LogList { get; set; } = new();
 
 }
 
 
-public class LogListItemViewModel
+public class ViewLogItemViewModel
 {
     public long Id { get; set; }
+    public long? UserId { get; set; }
     public string? Action { get; set; }
+    public string EventInformation { get; set; } = default!;
     public DateTime TimeStamp { get; set; }
-
 }
