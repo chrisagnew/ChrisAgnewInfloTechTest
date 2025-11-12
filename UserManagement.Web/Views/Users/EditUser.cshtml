@@ -1,0 +1,36 @@
+﻿@model UserManagement.Web.Models.Users.UserListViewModel
+
+<h2>View User</h2>
+<form>
+    <fieldset>
+        @foreach (var item in Model.Items)
+        {
+            <div>
+                <label>Id: </label>
+                <label>@item.Id</label>
+            </div>
+            <div>
+                <label>Forename: </label>
+                <label>@item.Forename</label>
+            </div>
+            <div>
+                <label>Surname: </label>
+                <label>@item.Surname</label>
+            </div>
+            <div>
+                <label>Email: </label>
+                <label>@item.Email</label>
+            </div>
+            <div>
+                <label>Active Status: </label>
+                <label>@item.IsActive</label>
+            </div>
+            <div>
+                <label>Date of Birth: </label>
+                <label>@item.DateOfBirth</label>
+            </div>
+        }
+    </fieldset>
+</form>
+
+
