@@ -165,9 +165,13 @@ public class UsersController(IUserService userService, ILogService logService) :
         return View(CreateUserListItemViewModel(user));
     }
 
-    [HttpPost]
+    [HttpPost("AddUser")]
     public IActionResult CreateUser(UserListItemViewModel user)
     {
+        if (!ModelState.IsValid)
+        {
+            return View(nameof(AddUser));
+        }
         _userService.CreateUser(ViewModelToUser(user));
 
         return RedirectToAction(nameof(Users));
@@ -176,6 +180,10 @@ public class UsersController(IUserService userService, ILogService logService) :
     [HttpPost("UpdateUser")]
     public IActionResult UpdateUser(UserListItemViewModel user)
     {
+        if (!ModelState.IsValid)
+        {
+            return View(nameof(EditUser));
+        }
         _userService.UpdateUser(ViewModelToUser(user));
 
         return RedirectToAction(nameof(Users));
@@ -184,6 +192,10 @@ public class UsersController(IUserService userService, ILogService logService) :
     [HttpPost("DeleteUser")]
     public IActionResult DeleteUser(UserListItemViewModel deleteUser)
     {
+        if (!ModelState.IsValid)
+        {
+            return View(deleteUser);
+        }
         _userService.DeleteUser(ViewModelToUser(deleteUser));
 
         return RedirectToAction(nameof(Users));

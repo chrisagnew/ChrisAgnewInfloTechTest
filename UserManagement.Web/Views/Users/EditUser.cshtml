@@ -1,41 +1,50 @@
-﻿@model UserManagement.Web.Models.Users.UserListViewModel
+﻿@model UserManagement.Web.Models.Users.UserListItemViewModel
 
-@{
-    var item = Model.User;
-}
-<h2>View User</h2>
-<form method="post">
-    <fieldset>
-            <div>
-                <label asp-for="@item.Id" for="Id">Id</label>
-                <input asp-for="@item.Id" type="hidden" id="Id" name="Id"/>
-            </div>
-            <div>
-                <label for="Forename">Forename</label>
-                <input asp-for="@item.Forename" type="text" id="Forename" name="ForeName">
-            </div>
-            <div>
-                <label for="Surname">Surname</label>
-                <input asp-for="@item.Surname" type="text" id="Surname" name="Surname"/>
-            </div>
-            <div>
-                <label for="Email">Email</label>
-                <input asp-for="@item.Email" type="email" id="Email" name="Email"/>
-            </div>
-            <div>
-                <label for="IsActive">Active Status</label>
-                <select asp-for="@item.IsActive" id="IsActive" name="IsActive">
-                    <option value="true">Active</option>
-                    <option value="false">Inactive</option>
-                </select>
-            </div>
-            <div>
-                <label for="DateOfBirth">Date of Birth</label>
-                <input asp-for="@item.DateOfBirth" type="date" name="DateofBirth" id="DateOfBirth" value="@item.DateOfBirth" min="0001/01/01" max="9999,12,31"/>
-            </div>
 
-            <button asp-controller="Users" asp-route-id="@item.Id" asp-action="UpdateUser" class="btn btn-primary float-end">
+<div class="container mt-5" style="max-width: 600px;">
+    <h2 class="mb-4 text-primary">Edit User</h2>
+
+    <form asp-controller="Users" asp-action="CreateUser" method="post" class="border rounded p-4 bg-light">
+        <div class="mb-3">
+            <label asp-for="Id" class="form-label">User ID</label>
+            <input asp-for="Id" class="form-control" readonly />
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Forename" class="form-label">Forename</label>
+            <input asp-for="Forename" type="text" class="form-control" required />
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Surname" class="form-label">Surname</label>
+            <input asp-for="Surname" type="text" class="form-control" required />
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Email" class="form-label">Email</label>
+            <input asp-for="Email" type="email" class="form-control" required />
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="IsActive" class="form-label">Active Status</label>
+            <select asp-for="IsActive" class="form-select">
+                <option value="true">Active</option>
+                <option value="false">Inactive</option>
+            </select>
+        </div>
+
+        <div class="mb-4">
+            <label asp-for="DateOfBirth" class="form-label">Date of Birth</label>
+            <input asp-for="DateOfBirth" type="date" class="form-control" />
+        </div>
+
+        <div class="d-flex justify-content-between">
+            <a asp-controller="Users" asp-action="Users" class="btn btn-secondary">
+                Cancel
+            </a>
+            <button type="submit" class="btn btn-primary">
                 Edit User
             </button>
-    </fieldset>
-</form>
+        </div>
+    </form>
+</div>

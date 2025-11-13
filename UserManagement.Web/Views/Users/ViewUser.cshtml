@@ -1,83 +1,64 @@
-﻿@using UserManagement.Models
-@model UserManagement.Web.Models.Users.UserListViewModel
+﻿@model UserManagement.Web.Models.Users.UserListViewModel
 
 @{
     var item = Model.User;
 }
 
-<h2>View User</h2>
-<form>
-    <fieldset>
-            <div>
-                <label>Id: </label>
-                <label>@item.Id</label>
-            </div>
-            <div>
-                <label>Forename: </label>
-                <label>@item.Forename</label>
-            </div>
-            <div>
-                <label>Surname: </label>
-                <label>@item.Surname</label>
-            </div>
-            <div>
-                <label>Email: </label>
-                <label>@item.Email</label>
-            </div>
-            <div>
-                <label>Active Status: </label>
-                <label>@item.IsActive</label>
-            </div>
-            <div>
-                <label>Date of Birth: </label>
-                <label>@item.DateOfBirth</label>
-            </div>
+<div class="container mt-5" style="max-width: 800px;">
+    <h2 class="mb-4 text-primary">View User</h2>
 
+    <div class="border rounded p-4 bg-light mb-4">
+        <div class="mb-2">
+            <strong>Id:</strong> <span class="text-secondary">@item.Id</span>
+        </div>
+        <div class="mb-2">
+            <strong>Forename:</strong> <span class="text-secondary">@item.Forename</span>
+        </div>
+        <div class="mb-2">
+            <strong>Surname:</strong> <span class="text-secondary">@item.Surname</span>
+        </div>
+        <div class="mb-2">
+            <strong>Email:</strong> <span class="text-secondary">@item.Email</span>
+        </div>
+        <div class="mb-2">
+            <strong>Active Status:</strong> <span class="text-secondary">@item.IsActive</span>
+        </div>
+        <div class="mb-2">
+            <strong>Date of Birth:</strong> <span class="text-secondary">@item.DateOfBirth</span>
+        </div>
+    </div>
 
-            <h2>Log List for @item.Forename @item.Surname</h2>
+    <h4 class="mb-3 text-dark">Log List for @item.Forename @item.Surname</h4>
 
-            <div class="table-responsive">
-                <table class="table table-striped">
-                    <thead>
+    <div class="table-responsive mb-4">
+        <table class="table table-striped table-bordered align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>Log ID</th>
+                    <th>User ID</th>
+                    <th>Action</th>
+                    <th>Event Information</th>
+                    <th>Timestamp</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var logs in Model.Logs)
+                {
                     <tr>
-                        <th>Log id</th>
-                        <th>User id</th>
-                        <th>Log Action</th>
-                        <th>Log Event Information</th>
-                        <th>Log timestamp</th>
-                        <th style="width: 1px;"></th>
+                        <td>@logs.Id</td>
+                        <td>@logs.UserId</td>
+                        <td>@logs.Action</td>
+                        <td>@logs.EventInformation</td>
+                        <td>@logs.TimeStamp</td>
                     </tr>
-                    </thead>
-                    <tbody>
-                    @foreach (var logs in Model.Logs)
-                    {
-                        <tr>
-                            <td>
-                                @logs.Id
-                            </td>
-                            <td>
-                                @logs.UserId
-                            </td>
-                            <td>
-                                @logs.Action
-                            </td>
-                            <td>
-                                @logs.EventInformation
-                            </td>
-                            <td>
-                                @logs.TimeStamp
-                            </td>
-                        </tr>
-                    }
+                }
+            </tbody>
+        </table>
+    </div>
 
-                    </tbody>
-                </table>
-            </div>
-
-            <div>
-            </div>
-            <button asp-controller="Users" asp-action="List" class="btn btn-primary">
+    <div class="d-flex justify-content-end">
+        <a asp-controller="Users" asp-action="Users" class="btn btn-secondary">
             Return to Users
-        </button>
-    </fieldset>
-</form>
+        </a>
+    </div>
+</div>

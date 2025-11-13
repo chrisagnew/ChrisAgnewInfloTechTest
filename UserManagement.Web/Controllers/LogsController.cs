@@ -38,7 +38,7 @@ public class LogsController(ILogService logService, IUserService userService) : 
         };
     }
 
-    public IActionResult Logs(int pageSize = 25, int page = 1)
+    public IActionResult Logs(int pageSize = 10, int page = 1)
     {
         var items = _logservice.GetAll()
             .Skip((page - 1) * pageSize)

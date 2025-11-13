@@ -1,36 +1,46 @@
-﻿@model UserManagement.Web.Models.Users.UserListViewModel
+﻿@model UserManagement.Web.Models.Users.UserListItemViewModel
 
-<h2>Add User</h2>
-<form method="post">
-    <fieldset>
-        <div>
-            <label for="Forename">Forename</label>
-            <input type="text" id="Forename" name="ForeName" value=""/>
+
+<div class="container mt-5" style="max-width: 600px;">
+    <h2 class="mb-4 text-primary">Add User</h2>
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <form asp-controller="Users" asp-action="AddUser" method="post" class="border rounded p-4 bg-light">
+        <div class="mb-3">
+            <label for="Forename" class="form-label">Forename</label>
+            <input type="text" id="Forename" name="Forename" class="form-control" required />
         </div>
-        <div>
-            <label for="Surname">Surname</label>
-            <input type="text" id="Surname" name="Surname" value=""/>
+
+        <div class="mb-3">
+            <label for="Surname" class="form-label">Surname</label>
+            <input type="text" id="Surname" name="Surname" class="form-control" required />
         </div>
-        <div>
-            <label for="Email">Email</label>
-            <input type="email" id="Email" name="Email" value=""/>
+
+        <div class="mb-3">
+            <label for="Email" class="form-label">Email</label>
+            <input type="email" id="Email" name="Email" class="form-control" required />
         </div>
-        <div>
-            <label for="IsActive">Active Status</label>
-            <select id="IsActive" name="IsActive">
+
+        <div class="mb-3">
+            <label for="IsActive" class="form-label">Active Status</label>
+            <select id="IsActive" name="IsActive" class="form-select" required >
                 <option value="true">Active</option>
                 <option value="false">Inactive</option>
             </select>
         </div>
-        <div>
-            <label for="DateOfBirth">Date of Birth</label>
-            <input type="date" name="DateofBirth" id="DateOfBirth" value="" min="0001/01/01" max="9999,12,31"/>
+
+        <div class="mb-4">
+            <label for="DateOfBirth" class="form-label">Date of Birth</label>
+            <input type="date" id="DateOfBirth" name="DateOfBirth" class="form-control" required/>
         </div>
 
-        <button asp-controller="Users" asp-action="CreateUser" class="btn btn-primary float-end">
-            Add User
-        </button>
-    </fieldset>
-</form>
-
-
+        <div class="d-flex justify-content-between">
+            <a asp-controller="Users" asp-action="Users" class="btn btn-secondary">
+                Cancel
+            </a>
+            <button type="submit" class="btn btn-primary">
+                Add User
+            </button>
+        </div>
+    </form>
+</div>

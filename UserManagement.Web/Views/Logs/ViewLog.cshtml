@@ -4,31 +4,30 @@
     var item = Model.Log;
 }
 
-<h2>View Log</h2>
-<form>
-    <fieldset>
-            <div>
-                <label>Log ID: </label>
-                <label>@item.Id</label>
-            </div>
-            <div>
-                <label>User ID: </label>
-                <label>@item.UserId</label>
-            </div>
-            <div>
-                <label>Log Action: </label>
-                <label>@item.Action</label>
-            </div>
-            <div>
-                <label>Log Event Information: </label>
-                <label>@item.EventInformation</label>
-            </div>
-            <div>
-                <label>Log Timestamp: </label>
-                <label>@item.TimeStamp</label>
-            </div>
-        <button asp-controller="Logs" asp-action="Logs" class="btn btn-primary">
+<div class="container mt-5" style="max-width: 700px;">
+    <h2 class="mb-4 text-primary">View Log</h2>
+
+    <div class="border rounded p-4 bg-light mb-4">
+        <div class="mb-2">
+            <strong>Log ID:</strong> <span class="text-secondary">@item.Id</span>
+        </div>
+        <div class="mb-2">
+            <strong>User ID:</strong> <span class="text-secondary">@item.UserId</span>
+        </div>
+        <div class="mb-2">
+            <strong>Log Action:</strong> <span class="text-secondary">@item.Action</span>
+        </div>
+        <div class="mb-2">
+            <strong>Event Information:</strong> <span class="text-secondary">@item.EventInformation</span>
+        </div>
+        <div class="mb-2">
+            <strong>Timestamp:</strong> <span class="text-secondary">@item.TimeStamp</span>
+        </div>
+    </div>
+
+    <div class="d-flex justify-content-end">
+        <a asp-controller="Logs" asp-action="Logs" class="btn btn-secondary">
             Return to Logs
-        </button>
-    </fieldset>
-</form>
+        </a>
+    </div>
+</div>
