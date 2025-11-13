@@ -22,39 +22,51 @@ public class UserService(IDataContext dataAccess, ILogService logService) : IUse
     public IEnumerable<User> FilterByActive(bool isActive)
         => _dataAccess.GetAll<User>().Where(x => x.IsActive == isActive);
 
-
+    /// <summary>
+    /// Return all users
+    /// </summary>
+    /// <returns></returns>
     public IEnumerable<User> GetAll() => _dataAccess.GetAll<User>();
 
+    /// <summary>
+    /// Return user by userId
+    /// </summary>
+    /// <param name="userId"></param>
+    /// <returns></returns>
     public User? GetByUserId(long userId)
         => _dataAccess.GetAll<User>().FirstOrDefault(x => x.Id == userId);
 
+    /// <summary>
+    /// Create a new user
+    /// </summary>
+    /// <param name="newUser"></param>
+    /// <returns></returns>
     public void CreateUser(User newUser)
     {
-        var user = new User
-        {
-            Forename = newUser.Forename,
-            Surname = newUser.Surname,
-            Email = newUser.Email,
-            IsActive = newUser.IsActive,
-            DateOfBirth = newUser.DateOfBirth
-        };
-
-        _dataAccess.Create(user);
-        _logService.LogEvent(user.Id, "Create", "User created");
+        _dataAccess.Create(newUser);
+        _logService.LogEvent(newUser.Id, "Create", "User created");
     }
 
+    /// <summary>
+    /// Update an existing user
+    /// </summary>
+    /// <param name="updateUser"></param>
+    /// <returns></returns>
     public void UpdateUser(User updateUser)
     {
         var previousUser = _dataAccess.GetAll<User>().AsNoTracking().First(x => x.Id == updateUser.Id);
-
         _dataAccess.Update(updateUser);
         _logService.LogEvent(updateUser.Id, "Update", UpdatedValues(previousUser, updateUser));
     }
 
+    /// <summary>
+    /// Delete an existing user
+    /// </summary>
+    /// <param name="deleteUser"></param>
+    /// <returns></returns>
     public void DeleteUser(User deleteUser)
     {
         var user = _dataAccess.GetAll<User>().First(x => x.Id == deleteUser.Id);
-
         _dataAccess.Delete(user);
         _logService.LogEvent(deleteUser.Id, "Delete", "User deleted");
     }

@@ -30,9 +30,9 @@ public class UsersController(IUserService userService, ILogService logService) :
         new()
         {
             Id = view.Id,
-            Forename = view.Forename!,
-            Surname = view.Surname!,
-            Email = view.Email!,
+            Forename = view.Forename,
+            Surname = view.Surname,
+            Email = view.Email,
             IsActive = view.IsActive,
             DateOfBirth = view.DateOfBirth
         };
