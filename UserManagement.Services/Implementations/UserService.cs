@@ -43,17 +43,8 @@ public class UserService(IDataContext dataAccess, ILogService logService) : IUse
     /// <returns></returns>
     public void CreateUser(User newUser)
     {
-        var user = new User
-        {
-            Forename = newUser.Forename,
-            Surname = newUser.Surname,
-            Email = newUser.Email,
-            IsActive = newUser.IsActive,
-            DateOfBirth = newUser.DateOfBirth
-        };
-
-        _dataAccess.Create(user);
-        _logService.LogEvent(user.Id, "Create", "User created");
+        _dataAccess.Create(newUser);
+        _logService.LogEvent(newUser.Id, "Create", "User created");
     }
 
     /// <summary>

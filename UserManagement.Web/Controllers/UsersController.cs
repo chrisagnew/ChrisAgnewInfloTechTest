@@ -53,6 +53,7 @@ public class UsersController(IUserService userService, ILogService logService) :
     public IActionResult Users(int pageSize = 10, int page = 1)
     {
         var items = _userService.GetAll()
+            .OrderBy(user => user.Id)
             .Skip((page - 1) * pageSize)
             .Take(pageSize)
             .Select(CreateUserListItemViewModel)
@@ -78,9 +79,10 @@ public class UsersController(IUserService userService, ILogService logService) :
     }
 
     [HttpGet("userActivity")]
-    public IActionResult ListByActive(bool activeStatus, int pageSize = 2, int page = 1)
+    public IActionResult ListByActive(bool activeStatus, int pageSize = 10, int page = 1)
     {
         var items = _userService.FilterByActive(activeStatus)
+            .OrderBy(user => user.Id)
             .Skip((page - 1) * pageSize)
             .Take(pageSize)
             .Select(CreateUserListItemViewModel)
