@@ -14,7 +14,7 @@ public class UserServiceTests
     {
         // Arrange: Initializes objects and sets the value of the data that is passed to the method under test.
         var service = CreateService();
-        var users = SetupUsers();
+        var users = SeedUsers();
 
         // Act: Invokes the method under test with the arranged parameters.
         var result = service.GetAll();
@@ -28,7 +28,7 @@ public class UserServiceTests
     {
         // Arrange: Initializes objects and sets the value of the data that is passed to the method under test.
         var service = CreateService();
-        var users = SetupUsers(isActive: true);
+        var users = SeedUsers(isActive: true);
         var activeUsers = users.Where(x => x.IsActive);
 
         // Act: Invokes the method under test with the arranged parameters.
@@ -43,7 +43,7 @@ public class UserServiceTests
     {
         // Arrange: Initializes objects and sets the value of the data that is passed to the method under test.
         var service = CreateService();
-        var users = SetupUsers(isActive: false);
+        var users = SeedUsers(isActive: false);
         var inactiveUsers = users.Where(x => !x.IsActive);
 
         // Act: Invokes the method under test with the arranged parameters.
@@ -58,16 +58,14 @@ public class UserServiceTests
     {
         // Arrange: Initializes objects and sets the value of the data that is passed to the method under test.
         var service = CreateService();
-        var users = SetupUsers();
+        var users = SeedUsers();
         var user = users.First();
 
         // Act: Invokes the method under test with the arranged parameters.
         var result = service.GetByUserId(user.Id);
 
-
         // Assert: Verifies that the action of the method under test behaves as expected.
         result.Should().BeEquivalentTo(user);
-
     }
 
     [Fact]
@@ -75,15 +73,7 @@ public class UserServiceTests
     {
         // Arrange: Initializes objects and sets the value of the data that is passed to the method under test.
         var service = CreateService();
-        var user = SetupUsers().First();
-        // var user = new User
-        // {
-        //     Forename = "Created",
-        //     Surname = "User",
-        //     Email = "created@user.com",
-        //     IsActive = true,
-        //     DateOfBirth = new DateOnly(1999, 05, 11)
-        // };
+        var user = SeedUsers().First();
 
         // Act: Invokes the method under test with the arranged parameters.
         service.CreateUser(user);
@@ -118,13 +108,13 @@ public class UserServiceTests
     {
         // Arrange: Initializes objects and sets the value of the data that is passed to the method under test.
         var service = CreateService();
-        var user = SetupUsers().First();
+        var user = SeedUsers().First();
         var updatedUser = new User
         {
             Id = user.Id,
-            Forename = "Created",
+            Forename = "Updated",
             Surname = "User",
-            Email = "created@user.com",
+            Email = "Updated@user.com",
             IsActive = true,
             DateOfBirth = new DateOnly(1999, 05, 11)
         };
@@ -141,7 +131,7 @@ public class UserServiceTests
     {
         // Arrange: Initializes objects and sets the value of the data that is passed to the method under test.
         var service = CreateService();
-        var user = SetupUsers().First();
+        var user = SeedUsers().First();
         var updatedUser = new User
         {
             Id = user.Id,
@@ -164,7 +154,7 @@ public class UserServiceTests
     {
         // Arrange: Initializes objects and sets the value of the data that is passed to the method under test.
         var service = CreateService();
-        var user = SetupUsers().First();
+        var user = SeedUsers().First();
 
         // Act: Invokes the method under test with the arranged parameters.
         service.DeleteUser(user);
@@ -178,7 +168,7 @@ public class UserServiceTests
     {
         // Arrange: Initializes objects and sets the value of the data that is passed to the method under test.
         var service = CreateService();
-        var user = SetupUsers().First();
+        var user = SeedUsers().First();
 
         // Act: Invokes the method under test with the arranged parameters.
         service.DeleteUser(user);
@@ -188,7 +178,7 @@ public class UserServiceTests
     }
 
 
-    private IQueryable<User> SetupUsers(string forename = "Johnny", string surname = "User", string email = "juser@example.com", bool isActive = true, DateOnly dateOfBirth = default)
+    private IQueryable<User> SeedUsers(string forename = "Johnny", string surname = "User", string email = "juser@example.com", bool isActive = true, DateOnly dateOfBirth = default)
     {
         var users = new[]
         {

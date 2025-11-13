@@ -11,5 +11,5 @@ public class Log
     public long? UserId { get; set; }
     public string Action { get; set; } = default!;
     public string EventInformation { get; set; } = default!;
-    public DateTime TimeStamp { get; set; }
+    public DateTime TimeStamp { get; set; } =  DateTime.UtcNow;
 }

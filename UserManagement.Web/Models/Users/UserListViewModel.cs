@@ -9,6 +9,8 @@ public class UserListViewModel
     public List<UserListItemViewModel> Items { get; set; } = new();
     public UserListItemViewModel User { get; set; } = new();
     public List<ViewLogItemViewModel> Logs { get; set; } = new();
+    public string? Error { get; set; } = default!;
+    public PaginationModel Pagination { get; set; } = new();
 }
 
 public class UserListItemViewModel

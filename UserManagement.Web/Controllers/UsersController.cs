@@ -1,12 +1,12 @@
 ﻿using System;
 using System.Linq;
+using System.Runtime.InteropServices.JavaScript;
 using UserManagement.Models;
-using UserManagement.Services.Domain.Implementations;
 using UserManagement.Services.Domain.Interfaces;
 using UserManagement.Web.Models.Logs;
 using UserManagement.Web.Models.Users;
 
-namespace UserManagement.WebMS.Controllers;
+namespace UserManagement.Web.Controllers;
 
 [Route("users")]
 public class UsersController(IUserService userService, ILogService logService) : Controller
@@ -40,35 +40,59 @@ public class UsersController(IUserService userService, ILogService logService) :
     }
 
     [HttpGet]
-    public ViewResult List()
+    public IActionResult Users(int pageSize = 2, int page = 1)
     {
-        var items = _userService.GetAll().Select(CreateUserListItemViewModel);
+        var items = _userService.GetAll()
+            .Skip((page - 1) * pageSize)
+            .Take(pageSize)
+            .Select(CreateUserListItemViewModel)
+            .ToList();
+
+        var totalPages = (int)Math.Ceiling(_userService.GetAll().Count() / (float)pageSize);
+        var endPage = (totalPages - 1);
 
         var model = new UserListViewModel
         {
-            Items = items.ToList()
+            Items = items,
+            Pagination = new PaginationModel
+            {
+                TotalItems = items.Count,
+                TotalPages = totalPages,
+                CurrentPage = page,
+                EndPage = endPage,
+                PageSize = pageSize
+            }
         };
 
-        return View("List",model);
+        return View("Users", model);
     }
 
     [HttpGet("userActivity")]
-    public IActionResult ListByActive(bool activeStatus)
+    public IActionResult ListByActive(bool activeStatus, int pageSize = 2, int page = 1)
     {
-        var items = _userService.FilterByActive(activeStatus).Select(CreateUserListItemViewModel);
+        var items = _userService.FilterByActive(activeStatus)
+            .Skip((page - 1) * pageSize)
+            .Take(pageSize)
+            .Select(CreateUserListItemViewModel)
+            .ToList();
+
+        var totalPages = (int)Math.Ceiling(_userService.FilterByActive(activeStatus).Count() / (float)pageSize);
+        var endPage = (totalPages - 1);
 
         var model = new UserListViewModel
         {
-            Items = items.ToList()
+            Items = items,
+            Pagination = new PaginationModel
+            {
+                TotalItems = items.Count,
+                TotalPages = totalPages,
+                CurrentPage = page,
+                EndPage = endPage,
+                PageSize = pageSize
+            }
         };
 
-        return View("List",model);
-    }
-
-    [HttpGet("AddUser")]
-    public ViewResult AddUser()
-    {
-        return View();
+        return View(activeStatus ? "ListActive" : "ListInactive", model);
     }
 
     [HttpGet("id")]
@@ -78,17 +102,25 @@ public class UsersController(IUserService userService, ILogService logService) :
 
         if (user is null)
         {
-            return View(List());
+            return View(new UserListViewModel
+            {
+                Error = "Invalid User."
+            });
         }
 
-        var logs = _logService.GetAllLogsForUser(userId);
+        var logs = _logService.GetAllLogsByUserId(userId);
 
         return View(new UserListViewModel
         {
             User = CreateUserListItemViewModel(user),
             Logs = logs.Select(ViewLogViewModel).ToList()
         });
+    }
 
+    [HttpGet("AddUser")]
+    public ViewResult AddUser()
+    {
+        return View();
     }
 
     [HttpGet("EditUser")]
@@ -98,9 +130,11 @@ public class UsersController(IUserService userService, ILogService logService) :
 
         if (user is null)
         {
-            return View(List());
+            return View(new UserListViewModel
+            {
+                Error = "Invalid User."
+            });
         }
-
 
         return View(new UserListViewModel
         {
@@ -115,7 +149,10 @@ public class UsersController(IUserService userService, ILogService logService) :
 
         if (user is null)
         {
-            return View();
+            return View(new UserListViewModel
+                {
+                    Error = "Invalid User."
+                });
         }
 
         return View(new UserListViewModel
@@ -129,7 +166,7 @@ public class UsersController(IUserService userService, ILogService logService) :
     {
         _userService.CreateUser(newUser);
 
-        return RedirectToAction(nameof(List));
+        return RedirectToAction(nameof(Users));
     }
 
     [HttpPost("UpdateUser")]
@@ -137,7 +174,7 @@ public class UsersController(IUserService userService, ILogService logService) :
     {
         _userService.UpdateUser(user);
 
-        return RedirectToAction(nameof(List));
+        return RedirectToAction(nameof(Users));
     }
 
     [HttpPost("DeleteUser")]
@@ -145,6 +182,6 @@ public class UsersController(IUserService userService, ILogService logService) :
     {
         _userService.DeleteUser(deleteUser);
 
-        return RedirectToAction(nameof(List));
+        return RedirectToAction(nameof(Users));
     }
 }

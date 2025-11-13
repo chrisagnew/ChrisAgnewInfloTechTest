@@ -1,7 +1,6 @@
 ﻿using System;
 using UserManagement.Models;
 using UserManagement.Web.Models.Logs;
-
 namespace UserManagement.Web.Models.Users;
 
 public class SingleUserViewModel
@@ -13,5 +12,4 @@ public class SingleUserViewModel
 
 public class SingleUserItemViewModel : UserListItemViewModel
 {
-
 }

@@ -14,12 +14,11 @@ public class LogService(IDataContext dataAccess) : ILogService
 
     public IEnumerable<Log> GetAll() => _dataAccess.GetAll<Log>();
 
+    public IEnumerable<Log> GetAllLogsByUserId(long userId)
+        => _dataAccess.GetAll<Log>().Where(x => x.UserId == userId);
 
-    public IEnumerable<Log> GetAllLogsForUser(long userId) =>
-        _dataAccess.GetAll<Log>().Where(x => x.UserId == userId);
-
-    public Log? GetByLogId(long logId) =>
-        _dataAccess.GetAll<Log>().First(x => x.Id == logId);
+    public Log? GetByLogId(long logId)
+        => _dataAccess.GetAll<Log>().FirstOrDefault(x => x.Id == logId);
 
     public void LogEvent(long userId, string action, string eventInformation)
     {

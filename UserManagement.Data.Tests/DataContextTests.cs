@@ -59,7 +59,7 @@ public class DataContextTests
         var result = context.GetAll<User>();
 
         // Assert: Verifies that the action of the method under test behaves as expected.
-        result.Should().Contain(s => s.Email == entity.Email);
+        result.Should().ContainSingle(s => s.Email == entity.Email);
     }
 
     private DataContext CreateContext() => new();

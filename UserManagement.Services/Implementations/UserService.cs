@@ -20,14 +20,13 @@ public class UserService(IDataContext dataAccess, ILogService logService) : IUse
     /// <param name="isActive"></param>
     /// <returns></returns>
     public IEnumerable<User> FilterByActive(bool isActive)
-    {
-        return _dataAccess.GetAll<User>().Where(x => x.IsActive == isActive);
-    }
+        => _dataAccess.GetAll<User>().Where(x => x.IsActive == isActive);
+
 
     public IEnumerable<User> GetAll() => _dataAccess.GetAll<User>();
 
-    public User? GetByUserId(long userId) => _dataAccess.GetAll<User>()
-        .First(x => x.Id == userId);
+    public User? GetByUserId(long userId)
+        => _dataAccess.GetAll<User>().FirstOrDefault(x => x.Id == userId);
 
     public void CreateUser(User newUser)
     {
@@ -36,7 +35,7 @@ public class UserService(IDataContext dataAccess, ILogService logService) : IUse
             Forename = newUser.Forename,
             Surname = newUser.Surname,
             Email = newUser.Email,
-            IsActive = Convert.ToBoolean(newUser.IsActive),
+            IsActive = newUser.IsActive,
             DateOfBirth = newUser.DateOfBirth
         };
 
@@ -54,7 +53,7 @@ public class UserService(IDataContext dataAccess, ILogService logService) : IUse
 
     public void DeleteUser(User deleteUser)
     {
-        var user = _dataAccess.GetAll<User>().AsNoTracking().First(x => x.Id == deleteUser.Id);
+        var user = _dataAccess.GetAll<User>().First(x => x.Id == deleteUser.Id);
 
         _dataAccess.Delete(user);
         _logService.LogEvent(deleteUser.Id, "Delete", "User deleted");

@@ -38,7 +38,7 @@ public class LogsController(ILogService logService, IUserService userService) : 
         };
     }
 
-    public IActionResult Logs(int pageSize = 2, int page = 1)
+    public IActionResult Logs(int pageSize = 25, int page = 1)
     {
         var items = _logservice.GetAll()
             .Skip((page - 1) * pageSize)
@@ -54,14 +54,13 @@ public class LogsController(ILogService logService, IUserService userService) : 
             Items = items,
             Pagination = new PaginationModel
             {
-                TotalLogs = items.Count,
+                TotalItems = items.Count,
                 TotalPages = totalPages,
                 CurrentPage = page,
                 EndPage = endPage,
                 PageSize = pageSize
             }
         };
-
         return View(model);
     }
 
@@ -72,7 +71,10 @@ public class LogsController(ILogService logService, IUserService userService) : 
 
         if (log is null)
         {
-            return View();
+            return View(new ViewLogViewModel
+            {
+                Error = "Invalid log id"
+            });
         }
 
         return View(new ViewLogViewModel

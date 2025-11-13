@@ -11,10 +11,7 @@ public class DataContext : DbContext, IDataContext
 
 
     protected override void OnConfiguring(DbContextOptionsBuilder options)
-    {
-        options.UseInMemoryDatabase("UserManagement.Data.DataContext");
-        options.EnableSensitiveDataLogging();
-    }
+        => options.UseInMemoryDatabase("UserManagement.Data.DataContext");
 
 
     protected override void OnModelCreating(ModelBuilder model)

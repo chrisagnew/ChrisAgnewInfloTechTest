@@ -57,9 +57,9 @@
 
 <div>
     <div class="btn-group" role="group">
-        <a asp-controller="Users" asp-action="List" class="btn btn-default">Show All</a>
-        <a asp-controller="Users" asp-action="ListActive" class="btn btn-default">Active Only</a>
-        <a asp-controller="Users" asp-action="ListInactive" class="btn btn-default">Non Active</a>
+        <a asp-controller="Users" asp-action="Users" class="btn btn-default">Show All</a>
+        <a asp-controller="Users" asp-action="ListByActive" asp-route-activeStatus="true" class="btn btn-default">Active Only</a>
+        <a asp-controller="Users" asp-action="ListByActive" asp-route-activeStatus="true" class="btn btn-default">Non Active</a>
     </div>
 
     <a href="#" class="btn btn-primary float-end">
@@ -67,3 +67,25 @@
     </a>
 </div>
 
+<div>
+    <ul class="pagination">
+        <li class="page-item @(Model.Pagination.CurrentPage == 1 ? "disabled" : "")">
+            <a asp-controller="Users" asp-action="ListByActive" asp-route-activeStatus="false" asp-route-page="@(Model.Pagination.CurrentPage-1)" class="page-link">
+                previous
+            </a>
+        </li>
+        @for (var i = 1; i <= Model.Pagination.TotalPages; i++)
+        {
+            <li class="page-item @(i == Model.Pagination.CurrentPage ? "active" : "")">
+                <a asp-controller="Users" asp-action="ListByActive" asp-route-activeStatus="false" asp-route-page="@i" class="page-link">
+                    @i
+                </a>
+            </li>
+        }
+        <li class="page-item @(Model.Pagination.CurrentPage == Model.Pagination.TotalPages ? "disabled" : "")">
+            <a asp-controller="Users" asp-action="ListByActive" asp-route-activeStatus="false" asp-route-page="@(Model.Pagination.CurrentPage+1)" class="page-link">
+                next
+            </a>
+        </li>
+    </ul>
+</div>
