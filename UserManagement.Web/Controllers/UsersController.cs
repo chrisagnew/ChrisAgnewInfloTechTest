@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Linq;
-using System.Runtime.InteropServices.JavaScript;
 using UserManagement.Models;
 using UserManagement.Services.Domain.Interfaces;
 using UserManagement.Web.Models.Logs;
@@ -27,6 +26,17 @@ public class UsersController(IUserService userService, ILogService logService) :
         };
     }
 
+    private static User ViewModelToUser(UserListItemViewModel view) =>
+        new()
+        {
+            Id = view.Id,
+            Forename = view.Forename!,
+            Surname = view.Surname!,
+            Email = view.Email!,
+            IsActive = view.IsActive,
+            DateOfBirth = view.DateOfBirth
+        };
+
     private static ViewLogItemViewModel ViewLogViewModel(Log log)
     {
         return new ViewLogItemViewModel
@@ -40,7 +50,7 @@ public class UsersController(IUserService userService, ILogService logService) :
     }
 
     [HttpGet]
-    public IActionResult Users(int pageSize = 2, int page = 1)
+    public IActionResult Users(int pageSize = 10, int page = 1)
     {
         var items = _userService.GetAll()
             .Skip((page - 1) * pageSize)
@@ -136,10 +146,7 @@ public class UsersController(IUserService userService, ILogService logService) :
             });
         }
 
-        return View(new UserListViewModel
-        {
-            User = CreateUserListItemViewModel(user)
-        });
+        return View(CreateUserListItemViewModel(user));
     }
 
     [HttpGet("DeleteUser")]
@@ -155,32 +162,29 @@ public class UsersController(IUserService userService, ILogService logService) :
                 });
         }
 
-        return View(new UserListViewModel
-        {
-            User = CreateUserListItemViewModel(user)
-        });
+        return View(CreateUserListItemViewModel(user));
     }
 
     [HttpPost]
-    public IActionResult CreateUser(User newUser)
+    public IActionResult CreateUser(UserListItemViewModel user)
     {
-        _userService.CreateUser(newUser);
+        _userService.CreateUser(ViewModelToUser(user));
 
         return RedirectToAction(nameof(Users));
     }
 
     [HttpPost("UpdateUser")]
-    public IActionResult UpdateUser(User user)
+    public IActionResult UpdateUser(UserListItemViewModel user)
     {
-        _userService.UpdateUser(user);
+        _userService.UpdateUser(ViewModelToUser(user));
 
         return RedirectToAction(nameof(Users));
     }
 
     [HttpPost("DeleteUser")]
-    public IActionResult DeleteUser(User deleteUser)
+    public IActionResult DeleteUser(UserListItemViewModel deleteUser)
     {
-        _userService.DeleteUser(deleteUser);
+        _userService.DeleteUser(ViewModelToUser(deleteUser));
 
         return RedirectToAction(nameof(Users));
     }

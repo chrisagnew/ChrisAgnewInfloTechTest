@@ -1,42 +1,42 @@
-﻿@model UserManagement.Web.Models.Users.UserListViewModel
+﻿@model UserManagement.Web.Models.Users.UserListItemViewModel
 
 @{
-    var item = Model.User;
+    var item = Model.Id;
 }
 <h2>Delete User</h2>
-<form method="post">
+<form asp-controller="Users" asp-action="DeleteUser" method="post">
     <fieldset>
             <div>
-                <label for="Id">Id</label>
-                <input asp-for="@item.Id"/>
+                <label for="Id" class="form-label"></label>
+                <input asp-for="@Model.Id" class="form-control" name="Id" readonly="readonly"/>
             </div>
             <div>
-                <label for="Forename">Forename</label>
-                <input asp-for="@item.Forename" name="ForeName" readonly="readonly">
+                <label for="Forename" class="form-label"></label>
+                <input asp-for="@Model.Forename" class="form-control" name="Forename" readonly="readonly">
             </div>
             <div>
-                <label for="Surname">Surname</label>
-                <input asp-for="@item.Surname" name="Surname" readonly="readonly"/>
+                <label for="Surname" class="form-label"></label>
+                <input asp-for="@Model.Surname" class="form-control" name="Surname" readonly="readonly"/>
             </div>
             <div>
-                <label for="Email">Email</label>
-                <input asp-for="@item.Email" name="Email" readonly="readonly"/>
+                <label for="Email" class="form-label"></label>
+                <input asp-for="@Model.Email" class="form-control" name="Email" readonly="readonly"/>
             </div>
             <div>
-                <label for="IsActive">Active Status</label>
-                <input asp-for="@item.IsActive" name="IsActive" readonly="readonly" />
+                <label for="IsActive" class="form-label"></label>
+                <input asp-for="@Model.IsActive" class="form-control" name="IsActive" readonly="readonly" />
             </div>
             <div>
-                <label for="DateOfBirth">Date of Birth</label>
-                <input asp-for="@item.DateOfBirth" name="DateofBirth" readonly="readonly" />
+                <label for="DateOfBirth" class="form-label"></label>
+                <input asp-for="@Model.DateOfBirth" class="form-control" name="DateOfBirth" readonly="readonly" />
             </div>
 
-            <button asp-controller="Users" asp-action="DeleteUser" asp-route-deleteUser="@item" class="btn btn-danger">
+            <button class="btn btn-danger">
                 Delete User
             </button>
 
-            <button asp-controller="Users" asp-action="List" class="btn btn-primary">
+            <a asp-controller="Users" asp-action="Users" class="btn btn-primary">
                 Return to Users
-            </button>
+            </a>
     </fieldset>
 </form>

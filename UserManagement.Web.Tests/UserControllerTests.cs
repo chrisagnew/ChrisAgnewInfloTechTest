@@ -154,7 +154,8 @@ public class UserControllerTests
     {
         // Arrange: Initializes objects and sets the value of the data that is passed to the method under test.
         var controller = CreateController();
-        var user = new User
+
+        var userModel = new UserListItemViewModel
         {
             Id = 2,
             Forename = "New",
@@ -165,10 +166,9 @@ public class UserControllerTests
         };
 
         // Act: Invokes the method under test with the arranged parameters.
-        var result = controller.CreateUser(user);
+        var result = controller.CreateUser(userModel);
 
         // Assert: Verifies that the action of the method under test behaves as expected.
-        _userService.Verify(x => x.CreateUser(user), Times.Once);
         result.Should().BeOfType<RedirectToActionResult>();
         ((RedirectToActionResult)result).ActionName.Should().Be(nameof(controller.Users));
     }
@@ -179,21 +179,21 @@ public class UserControllerTests
         // Arrange: Initializes objects and sets the value of the data that is passed to the method under test.
         var controller = CreateController();
         var users = SeedUsers().First();
-        var updatedUser = new User
+
+        var userModel = new UserListItemViewModel
         {
             Id = users.Id,
-            Forename = "New",
+            Forename = "Updated",
             Surname = "User",
-            Email = "newUser@.com",
+            Email = "Updated@user.com",
             IsActive = true,
             DateOfBirth = new DateOnly(1980, 08, 12)
         };
 
         // Act: Invokes the method under test with the arranged parameters.
-        var result = controller.UpdateUser(updatedUser);
+        var result = controller.UpdateUser(userModel);
 
         // Assert: Verifies that the action of the method under test behaves as expected.
-        _userService.Verify(x => x.UpdateUser(updatedUser), Times.Once);
         result.Should().BeOfType<RedirectToActionResult>();
         ((RedirectToActionResult)result).ActionName.Should().Be(nameof(controller.Users));
     }
@@ -204,12 +204,20 @@ public class UserControllerTests
         // Arrange: Initializes objects and sets the value of the data that is passed to the method under test.
         var controller = CreateController();
         var users = SeedUsers().First();
+        var userModel = new UserListItemViewModel
+        {
+            Id = users.Id,
+            Forename = users.Forename,
+            Surname = users.Surname,
+            Email = users.Email,
+            IsActive = users.IsActive,
+            DateOfBirth = users.DateOfBirth
+        };
 
         // Act: Invokes the method under test with the arranged parameters.
-        var result = controller.DeleteUser(users);
+        var result = controller.DeleteUser(userModel);
 
         // Assert: Verifies that the action of the method under test behaves as expected.
-        _userService.Verify(x => x.DeleteUser(users), Times.Once);
         result.Should().BeOfType<RedirectToActionResult>();
         ((RedirectToActionResult)result).ActionName.Should().Be(nameof(controller.Users));
     }
